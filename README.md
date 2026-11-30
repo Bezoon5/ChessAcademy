@@ -1,5 +1,5 @@
 https://bezoon5.github.io/ChessAcademy
-Chess Academy V4.3
+Chess Academy 
 A self-contained browser chess learning and play app.
 
 Features
