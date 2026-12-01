@@ -535,6 +535,26 @@
       ]
     },
     {
+      id: 'queen-pawn', name: 'Queen v pawn', level: 'Advanced', type: 'drill', side: 'w', goal: 'capture',
+      fen: '8/8/8/8/8/8/3pk3/K6Q w - - 0 1',
+      summary: 'Black’s pawn is one step from queening. Use checks to force the king in front of it, then bring your king closer.',
+      tips: [
+        'Check the king, or pin the pawn, every move – don’t give Black time to promote.',
+        'Aim to force the black king onto d1, in front of its own pawn. Then you have time for a king move.',
+        'Repeat: checks to block the pawn, then a king step, until your king can help win the pawn.'
+      ]
+    },
+    {
+      id: 'wrong-bishop', name: 'The wrong bishop', level: 'Intermediate', type: 'drill', side: 'b', goal: 'hold', holdMoves: 20,
+      fen: '1k6/8/PK6/8/8/8/8/2B5 b - - 0 1',
+      summary: 'White is a bishop and pawn up but can’t win: the bishop can’t control a8. Hold the draw for 20 moves.',
+      tips: [
+        'Keep your king in the corner – shuffle between a8 and b8.',
+        'The bishop moves on dark squares, but the queening square a8 is light, so it can never drive you out.',
+        'Watch out for stalemate tricks – they’re good for you!'
+      ]
+    },
+    {
       id: 'lucena', name: 'Lucena: build a bridge', level: 'Advanced', type: 'guided', side: 'w',
       fen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
       summary: 'The most important winning technique in rook endgames.',

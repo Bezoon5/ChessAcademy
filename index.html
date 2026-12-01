@@ -26,25 +26,31 @@
     </div>
     <button class="icon-btn hero-settings" data-action="settings" aria-label="Settings">⚙</button>
   </header>
-  <main class="home-grid">
-    <a class="home-card" href="#/openings">
-      <span class="hc-icon" data-piece="N"></span>
-      <span class="hc-body"><strong>Openings</strong><span class="hc-sub">21 lines with move-by-move coaching</span>
-      <span class="meter"><span id="openMeter"></span></span><span class="hc-progress" id="openProgress"></span></span>
-    </a>
-    <a class="home-card" href="#/endgames">
-      <span class="hc-icon" data-piece="K"></span>
-      <span class="hc-body"><strong>Endgames</strong><span class="hc-sub">Checkmates, pawn races and rook endings</span>
-      <span class="meter"><span id="endMeter"></span></span><span class="hc-progress" id="endProgress"></span></span>
-    </a>
-    <a class="home-card" href="#/friend">
-      <span class="hc-icon" data-piece="Q"></span>
-      <span class="hc-body"><strong>Play a friend</strong><span class="hc-sub">Two phones with a game code, or pass and play</span></span>
-    </a>
-    <a class="home-card" href="#/computer">
-      <span class="hc-icon" data-piece="r"></span>
-      <span class="hc-body"><strong>Play the computer</strong><span class="hc-sub">Five levels, from first game to club player</span></span>
-    </a>
+  <main class="home-main">
+    <div class="today" id="todayRow"></div>
+    <h2 class="home-h">Learn</h2>
+    <div class="home-grid">
+      <a class="home-card" href="#/course"><span class="hc-icon" data-piece="P"></span><span class="hc-body"><strong>First steps</strong><span class="hc-sub">How the pieces move, check and checkmate</span><span class="meter"><span id="courseMeter"></span></span><span class="hc-progress" id="courseProgress"></span></span></a>
+      <a class="home-card" href="#/openings"><span class="hc-icon" data-piece="N"></span><span class="hc-body"><strong>Openings</strong><span class="hc-sub">Coached lines, then practise from memory</span><span class="meter"><span id="openMeter"></span></span><span class="hc-progress" id="openProgress"></span></span></a>
+      <a class="home-card" href="#/tactics"><span class="hc-icon" data-piece="B"></span><span class="hc-body"><strong>Tactics</strong><span class="hc-sub">Forks, pins, skewers and famous mates</span><span class="meter"><span id="tacMeter"></span></span><span class="hc-progress" id="tacProgress"></span></span></a>
+      <a class="home-card" href="#/endgames"><span class="hc-icon" data-piece="K"></span><span class="hc-body"><strong>Endgames</strong><span class="hc-sub">Checkmates, pawn races and rook endings</span><span class="meter"><span id="endMeter"></span></span><span class="hc-progress" id="endProgress"></span></span></a>
+    </div>
+    <h2 class="home-h">Train</h2>
+    <div class="home-grid">
+      <a class="home-card" href="#/puzzles"><span class="hc-icon" data-piece="q"></span><span class="hc-body"><strong>Puzzles</strong><span class="hc-sub" id="puzzleSub">Daily puzzle, rated puzzles and Puzzle Rush</span></span></a>
+      <a class="home-card" href="#/review-due"><span class="hc-icon" data-piece="n"></span><span class="hc-body"><strong>Opening review</strong><span class="hc-sub" id="dueSub">Spaced repetition keeps your openings fresh</span></span></a>
+      <a class="home-card" href="#/coords"><span class="hc-icon" data-piece="p"></span><span class="hc-body"><strong>Coordinates</strong><span class="hc-sub" id="coordSub">Learn the squares: tap e4 as fast as you can</span></span></a>
+    </div>
+    <h2 class="home-h">Play</h2>
+    <div class="home-grid">
+      <a class="home-card" href="#/friend"><span class="hc-icon" data-piece="Q"></span><span class="hc-body"><strong>Play a friend</strong><span class="hc-sub">Two phones with a game code, or pass and play</span></span></a>
+      <a class="home-card" href="#/computer"><span class="hc-icon" data-piece="r"></span><span class="hc-body"><strong>Play the computer</strong><span class="hc-sub" id="cpuSub">Five levels, from first game to expert</span></span></a>
+      <a class="home-card" href="#/analysis"><span class="hc-icon" data-piece="R"></span><span class="hc-body"><strong>Analysis board</strong><span class="hc-sub">Explore any position with the engine, or set one up</span></span></a>
+    </div>
+    <h2 class="home-h">You</h2>
+    <div class="home-grid">
+      <a class="home-card" href="#/history"><span class="hc-icon" data-piece="k"></span><span class="hc-body"><strong>History and stats</strong><span class="hc-sub" id="historySub">Every game, head-to-head scores and records</span></span></a>
+    </div>
   </main>
   <footer class="home-foot"><button class="link" data-action="whatsnew" id="versionLabel">Chess Academy</button></footer>
 </section>
@@ -66,7 +72,8 @@
     <div class="panel" id="friendHome">
       <h3>Two phones</h3>
       <p class="muted">One phone hosts and gets a 4-letter code. The other phone opens Chess Academy, taps <b>Join</b> and types the code.</p>
-      <label class="field"><span>Your name</span><input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="Player"></label>
+      <label class="field"><span>Your name</span><input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="Player" list="playerNames"></label>
+      <label class="field"><span>Clock (host decides)</span><select class="tc-select" id="tcOnline"></select></label>
       <div class="field"><span>Host plays</span>
         <div class="seg" id="hostColour" role="radiogroup">
           <button data-v="w" aria-pressed="false">White</button><button data-v="r" aria-pressed="true">Random</button><button data-v="b" aria-pressed="false">Black</button>
@@ -76,7 +83,13 @@
       <p class="note" id="netNote"></p>
       <hr>
       <h3>One device</h3>
-      <p class="muted">Pass the phone or tablet between you.</p>
+      <p class="muted">Pass the phone or tablet between you. Results are saved to each player’s history.</p>
+      <div class="two-col">
+        <label class="field"><span>White</span><input id="whiteIn" maxlength="16" list="playerNames" placeholder="White" autocomplete="off"></label>
+        <button class="icon-btn swap" id="swapPlayers" aria-label="Swap colours">⇄</button>
+        <label class="field"><span>Black</span><input id="blackIn" maxlength="16" list="playerNames" placeholder="Black" autocomplete="off"></label>
+      </div>
+      <label class="field"><span>Clock</span><select class="tc-select" id="tcLocal"></select></label>
       <label class="toggle"><input type="checkbox" id="autoFlipIn"> <span>Turn the board round after each move</span></label>
       <div class="btn-row"><button class="btn" id="localBtn">Start pass-and-play</button></div>
     </div>
@@ -94,6 +107,7 @@
       <p class="muted" id="lobbyNote"></p>
       <div class="spinner" aria-hidden="true"></div>
       <div class="btn-row"><button class="btn" id="shareCode">Share code</button><button class="btn" id="lobbyCancel">Cancel</button></div>
+      <p class="muted small">Extra phones that join with the same code can watch the game.</p>
     </div>
   </div>
 </section>
@@ -105,6 +119,9 @@
     <div class="panel">
       <h3>Level</h3>
       <div class="levels" id="levels"></div>
+      <p class="muted small" id="cpuRating"></p>
+      <label class="field"><span>Player</span><input id="cpuName" maxlength="16" list="playerNames" placeholder="Your name" autocomplete="off"></label>
+      <label class="field"><span>Clock</span><select class="tc-select" id="tcCpu"></select></label>
       <h3>You play</h3>
       <div class="seg" id="cpuColour" role="radiogroup">
         <button data-v="w" aria-pressed="true">White</button><button data-v="r" aria-pressed="false">Random</button><button data-v="b" aria-pressed="false">Black</button>
@@ -114,14 +131,27 @@
   </div>
 </section>
 
+<!-- ============ HISTORY ============ -->
+<section class="screen" id="history" data-screen="history" hidden>
+  <div class="topbar"><a class="icon-btn" href="#/" aria-label="Home">←</a><h2>History and stats</h2><button class="icon-btn" data-action="settings" aria-label="Settings">⚙</button></div>
+  <div class="list-wrap" id="historyBody"></div>
+</section>
+
+<!-- ============ GENERIC PAGE ============ -->
+<section class="screen" id="page" data-screen="page" hidden>
+  <div class="topbar"><a class="icon-btn" id="pageBack" href="#/" aria-label="Back">←</a><h2 id="pageTitle"></h2><button class="icon-btn" data-action="settings" aria-label="Settings">⚙</button></div>
+  <div class="list-wrap" id="pageBody"></div>
+</section>
+
 <!-- ============ PLAY / LESSON ============ -->
 <section class="screen" id="play" data-screen="play" hidden>
   <div class="topbar"><button class="icon-btn" id="playBack" aria-label="Back">←</button><h2 id="playTitle"></h2><button class="icon-btn" data-action="settings" aria-label="Settings">⚙</button></div>
   <div class="play">
     <div class="board-col">
       <div class="pbar" id="pbarTop"></div>
-      <div class="board" id="board"></div>
+      <div class="board-row"><div class="evalbar" id="evalbar" hidden><span id="evalFill"></span><b id="evalText"></b></div><div class="board" id="board"></div></div>
       <div class="pbar" id="pbarBottom"></div>
+      <div class="confirm-bar" id="confirmBar" hidden><span>Play this move?</span><button class="btn" id="confirmNo">✕ Undo</button><button class="btn gold" id="confirmYes">✓ Confirm</button></div>
     </div>
     <aside class="side" id="side"></aside>
   </div>
@@ -133,17 +163,26 @@
 <div class="modal" id="settings" hidden><div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <h3 id="settingsTitle">Settings</h3>
   <div class="field"><span>Board</span><div class="swatches" id="themeSwatches"></div></div>
+  <div class="field"><span>Pieces</span><div class="seg" id="pieceStyles"><button data-pieces="classic">Classic</button><button data-pieces="ivory">Ivory</button><button data-pieces="discs">Big letters</button></div></div>
   <label class="toggle"><input type="checkbox" data-set="sound"> <span>Sound</span></label>
+  <label class="toggle"><input type="checkbox" data-set="haptics"> <span>Vibrate on moves (Android)</span></label>
+  <label class="toggle"><input type="checkbox" data-set="premove"> <span>Premoves: move while waiting for your opponent</span></label>
+  <label class="toggle"><input type="checkbox" data-set="confirm"> <span>Ask me to confirm each move in games</span></label>
   <label class="toggle"><input type="checkbox" data-set="dots"> <span>Show legal moves</span></label>
   <label class="toggle"><input type="checkbox" data-set="coords"> <span>Show coordinates</span></label>
   <label class="toggle"><input type="checkbox" data-set="letters"> <span>Letter labels on pieces (easier to tell apart)</span></label>
   <label class="toggle"><input type="checkbox" data-set="animate"> <span>Animate moves</span></label>
+  <hr>
+  <div class="field"><span>Your data</span><p class="muted small" style="margin:0 0 8px">Progress and games are kept on this device. Back them up to move them to another device.</p>
+    <div class="btn-row" style="margin:0"><button class="btn small" id="backupBtn">Back up to a file</button><button class="btn small" id="restoreBtn">Restore from a file</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div></div>
   <hr>
   <p class="muted small" id="aboutText"></p>
   <div class="btn-row"><button class="btn" data-action="whatsnew">What’s new</button><button class="btn" id="resetProgress">Reset progress</button><button class="btn gold" data-close>Done</button></div>
 </div></div>
 
 <div class="toast" id="toast" hidden></div>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+<datalist id="playerNames"></datalist>
 <div class="update" id="updateBar" hidden><span>A new version of Chess Academy is ready.</span><button class="btn gold" id="updateBtn">Update now</button><button class="icon-btn" id="updateLater" aria-label="Later">✕</button></div>
 
 <script src="js/chess.js"></script>
@@ -151,6 +190,11 @@
 <script src="js/lessons.js"></script>
 <script src="js/board.js"></script>
 <script src="js/net.js"></script>
+<script src="js/courses.js"></script>
 <script src="js/app.js"></script>
+<script src="js/history.js"></script>
+<script src="js/puzzles-data.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/analysis.js"></script>
 </body>
 </html>

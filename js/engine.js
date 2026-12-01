@@ -182,7 +182,8 @@
       return best;
     }
 
-    const rootMoves = c.legalMoves();
+    const excl = opts.exclude || [];
+    const rootMoves = c.legalMoves().filter(m => !excl.includes(Core.sqName(m.from) + Core.sqName(m.to) + (m.promo || '')));
     if (!rootMoves.length) return { best: null };
     const toUci = m => Core.sqName(m.from) + Core.sqName(m.to) + (m.promo || '');
 
@@ -219,7 +220,20 @@
       if (Math.abs(bestScore) > MATE - 200) break; // mate found
       if (Date.now() > deadline - (opts.time || 1000) * 0.45 && d >= 2) break; // next depth would not finish
     }
-    return { best: toUci(bestMove), score: bestScore, depth: reached, nodes };
+    // principal variation from the transposition table
+    const pv = [toUci(bestMove)];
+    c.makeMove(bestMove);
+    let made = 1;
+    for (let i = 0; i < 10; i++) {
+      const e = tt.get(hash(c));
+      if (!e || !e.best) break;
+      const legal = c.legalMoves().find(m => m.from === e.best.from && m.to === e.best.to && (m.promo || '') === (e.best.promo || ''));
+      if (!legal) break;
+      pv.push(toUci(legal)); c.makeMove(legal); made++;
+    }
+    while (made--) c.unmakeMove();
+    const mate = Math.abs(bestScore) > MATE - 500 ? Math.sign(bestScore) * Math.ceil((MATE - Math.abs(bestScore)) / 2) : 0;
+    return { best: toUci(bestMove), score: bestScore, mate, depth: reached, nodes, pv };
   }
 
   const LEVELS = {
@@ -234,9 +248,9 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.onmessage = e => {
-      const { id, fen, history, level, time, depth } = e.data;
+      const { id, fen, history, level, time, depth, exclude } = e.data;
       const opts = level ? Object.assign({}, LEVELS[level]) : { time: time || 1000, depth };
-      opts.history = history;
+      opts.history = history; if (exclude) opts.exclude = exclude;
       let res;
       try { res = search(fen, opts); } catch (err) { res = { best: null, error: String(err) }; }
       root.postMessage(Object.assign({ id }, res));

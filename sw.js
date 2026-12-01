@@ -2,7 +2,7 @@
    Network first: when online you always get the newest files from GitHub Pages,
    and a copy is kept so the app still opens offline. You don't need to edit this file to release an update. */
 const CACHE = 'chess-academy';
-const CORE = ['./', 'index.html', 'css/app.css', 'js/chess.js', 'js/pieces.js', 'js/lessons.js', 'js/board.js', 'js/net.js', 'js/app.js', 'js/engine.js', 'img/hero.jpg', 'manifest.webmanifest', 'icons/icon.svg', 'version.json'];
+const CORE = ['./', 'index.html', 'css/app.css', 'js/chess.js', 'js/pieces.js', 'js/lessons.js', 'js/courses.js', 'js/board.js', 'js/net.js', 'js/app.js', 'js/history.js', 'js/puzzles-data.js', 'js/puzzles.js', 'js/analysis.js', 'js/engine.js', 'img/hero.jpg', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'version.json'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
