@@ -64,7 +64,7 @@
       return this;
     }
 
-    clone() { const c = new Chess(this.startFen); for (const m of this.played) c.makeMove(m); return c; }
+    clone() { const c = new Chess(this.startFen); for (const m of this.played) c.move(m.uci); return c; }
 
     fen() {
       let s = '';

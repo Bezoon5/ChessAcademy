@@ -92,8 +92,16 @@
       if (opts.animate === false) { void this.el.offsetWidth; this.el.classList.add('animate'); }
       this.pieceEls = next;
       this.pos = arr.slice();
-      this.deselect();
+      if (!opts.keepSelection) this.deselect(); else this.paintMarks();
     }
+
+    redraw() {
+      for (const el of this.pieceEls) if (el) el.remove();
+      this.pieceEls = new Array(64).fill(null);
+      this.setPosition(this.pos, { animate: false, keepSelection: true });
+    }
+
+    setPremove(p) { this.pre = p ? [p.from, p.to] : null; this.paintMarks(); }
 
     setMarks(last, checkSq) { this.last = last; this.checkSq = checkSq; this.paintMarks(); }
 
@@ -104,6 +112,7 @@
         d.classList.toggle('last', lastSqs.includes(s));
         d.classList.toggle('sel', this.selected === s);
         d.classList.toggle('check', this.checkSq === s);
+        d.classList.toggle('pre', !!(this.pre && this.pre.includes(s)));
         const isDest = this.dests.includes(s) && this.showDots;
         d.classList.toggle('dot', isDest && !this.pos[sqToIdx(s)]);
         d.classList.toggle('cap', isDest && !!this.pos[sqToIdx(s)]);
@@ -146,6 +155,7 @@
           e.preventDefault();
         } else {
           this.deselect();
+          if (this.opts.onEmpty) this.opts.onEmpty(sq);
         }
       });
       this.el.addEventListener('pointermove', e => {

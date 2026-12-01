@@ -18,15 +18,28 @@
     bP: '<path fill="#000" stroke="#000" stroke-width="1.5" stroke-linecap="round" d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z"/>'
   };
   const cache = {};
+  const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+  const API = { style: 'classic', raw: S };
   // p is a FEN letter, e.g. 'N' (white knight) or 'q' (black queen)
-  function pieceSVG(p) {
-    const k = (p === p.toUpperCase() ? 'w' : 'b') + p.toUpperCase();
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" aria-hidden="true">' + S[k] + '</svg>';
+  function pieceSVG(p, style) {
+    style = style || API.style;
+    const white = p === p.toUpperCase(), k = (white ? 'w' : 'b') + p.toUpperCase();
+    const key = style + k;
+    if (cache[key]) return cache[key];
+    let body = S[k];
+    if (style === 'ivory') {
+      body = white
+        ? body.replace(/#fff/g, '#f4e7c9').replace(/stroke="#000"/g, 'stroke="#3b2414"').replace(/fill="#000"/g, 'fill="#3b2414"')
+        : '<g fill="#4a2e1b">' + body.replace(/fill="#000"/g, 'fill="#4a2e1b"').replace(/stroke="#000"/g, 'stroke="#1d1007"').replace(/#ececec/g, '#e0bf7d') + '</g>';
+    } else if (style === 'discs') {
+      const L = p.toUpperCase();
+      body = `<circle cx="22.5" cy="22.5" r="20" fill="${white ? '#fff' : '#1b1b1b'}" stroke="${white ? '#111' : '#fff'}" stroke-width="2.2"/>` +
+        `<text x="22.5" y="20.5" text-anchor="middle" font-size="17" font-family="'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',serif" fill="${white ? '#111' : '#fff'}">${GLYPH[p.toLowerCase()]}</text>` +
+        `<text x="22.5" y="37.5" text-anchor="middle" font-size="13" font-weight="800" font-family="system-ui,Arial,sans-serif" fill="${white ? '#111' : '#fff'}">${L}</text>`;
+    }
+    return (cache[key] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" aria-hidden="true">' + body + '</svg>');
   }
-  function pieceURL(p) {
-    if (!cache[p]) cache[p] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pieceSVG(p));
-    return cache[p];
-  }
-  root.Pieces = { pieceSVG, pieceURL, raw: S };
+  API.pieceSVG = pieceSVG;
+  root.Pieces = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = root.Pieces;
 })(typeof self !== 'undefined' ? self : this);
