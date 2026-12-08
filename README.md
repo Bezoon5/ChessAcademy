@@ -125,10 +125,18 @@ node tools/make-puzzles.js write  # rebuild js/puzzles-data.js
 | `js/history.js` | Players, game history, stats, achievements and PGN |
 | `js/puzzles.js` | Puzzle modes |
 | `js/analysis.js` | Game review, analysis board, position editor and coordinate trainer |
-| `js/net.js` | Two-phone games, using [PeerJS](https://peerjs.com/) (WebRTC) so phones talk directly to each other |
+| `js/net.js` | Two-phone games, using [PeerJS](https://peerjs.com/) (WebRTC) so phones talk directly to each other. `js/peerjs.min.js` is the bundled PeerJS library |
 | `sw.js` | Offline support. It always fetches fresh files first when you're online, so updates are never stuck in a cache. |
 
 To test two-phone games on one computer, add `?net=local` to the address and open it in several tabs.
+
+To test the real WebRTC connection without the internet, run your own PeerJS server (`npm i peer`, then `node tools/peer-server.js`) and add `?peer=localhost:9000` to the address in two different browsers.
+
+### If a friend can’t join
+- The host must stay on the screen showing the code until the friend is in (the host’s phone keeps its screen awake there).
+- The code is 4 letters, not case sensitive.
+- The joining phone says **No game found** if nobody is hosting that code. It keeps trying, so you can fix the code or start the host and it will connect.
+- Two phones on different mobile networks occasionally can’t reach each other, because there is no relay server (that is the price of needing no server and no cost). Joining the same Wi-Fi, or turning one phone’s Wi-Fi on, fixes it.
 
 ## Credits
 

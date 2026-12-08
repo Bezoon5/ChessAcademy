@@ -1,17 +1,9 @@
 {
-  "version": "2.1.0",
-  "date": "2026-12-01",
+  "version": "2.1.1",
+  "date": "2026-12-08",
   "notes": [
-    "History and stats: every game is saved. See wins, losses and draws for each player, head-to-head scores, quickest checkmate, fastest win, streaks and favourite openings.",
-    "Achievements to unlock, and an estimated rating from your games against the computer.",
-    "Game review: the coach marks blunders, mistakes and inaccuracies, shows the better move, draws an evaluation graph and gives each player an accuracy score. Then retry your mistakes.",
-    "Puzzles: a daily puzzle, rated puzzles, 3-minute Puzzle Rush and themes like forks and mate in 2.",
-    "Clocks for every kind of game (1 to 30 minutes, with or without increments).",
-    "Analysis board with the engine’s evaluation and best line, plus a position editor, FEN and PGN import, and “Save as my line”.",
-    "New beginner course “First steps”, seven tactics lessons and three more endgames.",
-    "Opening review: spaced repetition brings your openings back just before you forget them.",
-    "Coordinate trainer, blindfold mode, premoves, an option to confirm moves, and typing moves (for example Nf3).",
-    "Two-phone games: emoji reactions, and extra phones can join with the same code to watch.",
-    "New piece styles (Ivory and Big letters), vibration on moves, and backup and restore for your data."
+    "Fixed two-phone games: joining with a code now works even if the host’s phone went to sleep or switched apps while sending the code. Both phones reconnect by themselves.",
+    "The joining phone now tells you what is happening (“No game found”, “Can’t reach the connection service”, “Connected!”) instead of waiting silently.",
+    "The host’s screen stays awake while waiting for a friend, and the connection library now ships inside the app so it also works on networks that block outside sites."
   ]
 }

@@ -869,7 +869,17 @@
       this.attach(link, code, true);
       showFriendPanel('lobby');
       $('lobbyTitle').textContent = 'Your game'; $('lobbyCode').textContent = code;
-      $('lobbyNote').textContent = 'On the other phone, open Chess Academy, tap Play a friend → Join a game and type this code.';
+      $('lobbyNote').textContent = 'On the other phone, open Chess Academy, tap Play a friend → Join a game and type this code. Keep this screen open until they join.';
+      this.keepAwake(true);
+    },
+    async keepAwake(on) {
+      try {
+        if (!on) { if (this.wake) { this.wake.release(); this.wake = null; } return; }
+        if (navigator.wakeLock && !this.wake) {
+          this.wake = await navigator.wakeLock.request('screen');
+          this.wake.addEventListener('release', () => { this.wake = null; });
+        }
+      } catch (e) { }
     },
     async joinGame() {
       const code = $('codeIn').value.toUpperCase().replace(/[^A-Z]/g, '');
@@ -886,10 +896,18 @@
       showFriendPanel('lobby');
       $('lobbyTitle').textContent = 'Joining…'; $('lobbyCode').textContent = code;
       $('lobbyNote').textContent = 'Looking for the host’s phone…';
-      this.joinTimer = setTimeout(() => { if (!this.game && this.link) $('lobbyNote').textContent = 'Still looking… Make sure the host’s phone is showing this code.'; }, 9000);
+      this.joinTimer = setTimeout(() => { if (!this.game && this.link && this.link.status !== 'not-found') $('lobbyNote').textContent = 'Still looking… Make sure the host’s phone is on the screen showing this code.'; }, 9000);
     },
     attach(link, code, host) {
       this.link = link; this.code = code; this.host = host;
+      if (!host) link.onStatus(st => {
+        if (this.game || this.link !== link) return;
+        const note = $('lobbyNote');
+        if (st === 'not-found') { $('lobbyTitle').textContent = 'No game found'; note.textContent = `Nobody is hosting “${code}” right now. Check the code, and that the host is still on the screen showing it. I’ll keep trying.`; }
+        else if (st === 'offline') { $('lobbyTitle').textContent = 'Joining…'; note.textContent = 'Can’t reach the connection service. Check your internet – I’ll keep trying.'; }
+        else if (st === 'searching') { $('lobbyTitle').textContent = 'Joining…'; note.textContent = 'Looking for the host’s phone…'; }
+        else if (st === 'connected') { $('lobbyTitle').textContent = 'Connected!'; note.textContent = 'Waiting for the host to start the game…'; }
+      });
       link.onPeer((id, state) => {
         const was = this.connected;
         if (host) { if (state === 'close') this.spectators.delete(id); }
@@ -924,7 +942,7 @@
       this.broadcastWatch();
     },
     launch(myColour, moves, over, tc, clock) {
-      clearTimeout(this.joinTimer);
+      clearTimeout(this.joinTimer); this.keepAwake(false);
       this.rematchAsked = false;
       this.game = GameMode({ type: 'online', userColour: myColour, moves, tc, clock });
       startController(this.game); showScreen('play');
@@ -1023,7 +1041,7 @@
     requestRematch() { if (modal.close) modal.close(null); this.rematchAsked = true; this.send({ t: 'rematch' }); toast('Rematch request sent…'); },
     beginRematch() { if (this.host) this.startAsHost('swap'); },
     reset() {
-      clearTimeout(this.joinTimer);
+      clearTimeout(this.joinTimer); this.keepAwake(false);
       if (this.link) { this.send({ t: 'bye' }); this.link.close(); }
       this.link = null; this.game = null; this.guestConnected = false; this.oppName = ''; this.rematchAsked = false; this.playerId = null; this.spectators = new Set();
     }
